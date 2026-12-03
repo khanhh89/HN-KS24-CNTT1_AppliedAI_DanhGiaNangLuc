@@ -25,6 +25,10 @@ public class JobController {
                                             @RequestParam(defaultValue = "10") int size) {
         return jobService.search(level, skill, page, size);
     }
+    @GetMapping("/stats")
+    public JobStatsResponse getStats() {
+        return jobService.getStats();
+    }
 
     @GetMapping("/{id}")
     public JobResponse getById(@PathVariable Long id) {
